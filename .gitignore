@@ -1,0 +1,9 @@
+
+bin/
+obj/
+.vs/
+packages/
+*.user
+*.suo
+*.log
+Web.config

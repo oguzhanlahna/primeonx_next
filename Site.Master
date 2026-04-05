@@ -1,0 +1,573 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="primeonx_next.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <title>primeonX - Client</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="primeonX client panel" name="description" />
+    <meta content="" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <link rel="shortcut icon" href="<%= ResolveUrl("~/assets/images/favicon.ico") %>">
+
+    <link href="<%= ResolveUrl("~/assets/css/bootstrap.min.css") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/assets/css/icons.min.css") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/assets/css/app.min.css") %>" rel="stylesheet" type="text/css" />
+
+    <style>
+        .logo-text {
+            font-size: 26px;
+            font-weight: 600;
+            color: #000;
+            letter-spacing: 0.5px;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .menu-page-link.active {
+            color: #0d6efd !important;
+            font-weight: 600 !important;
+        }
+
+        .topbar-notification-badge {
+            position: absolute;
+            top: 6px;
+            right: 2px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            font-size: 11px;
+            line-height: 18px;
+            text-align: center;
+            background: #ef4444;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .topbar-notification-item {
+            display: block;
+            padding: 12px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .topbar-notification-item:hover {
+            background: #f8fafc;
+        }
+
+        .topbar-notification-item.unread {
+            background: #f8fbff;
+        }
+
+        .topbar-notification-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+
+        .topbar-notification-text {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .topbar-notification-meta {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .topbar-notification-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .notif-sev-info { background: #0ea5e9; }
+        .notif-sev-success { background: #10b981; }
+        .notif-sev-warning { background: #f59e0b; }
+        .notif-sev-danger { background: #ef4444; }
+
+        .dropdown-notification-scroll {
+            max-height: 380px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body id="body">
+    <form id="form1" runat="server">
+
+        <div class="leftbar-tab-menu">
+            <div class="main-icon-menu">
+                <a href="<%= ResolveUrl("~/dashboard/dashboard.aspx") %>" class="logo logo-metrica d-block text-center">
+                    <span>
+                        <img src="<%= ResolveUrl("~/assets/images/logo-sm.png") %>" alt="logo-small" class="logo-sm" />
+                    </span>
+                </a>
+
+                <div class="main-icon-menu-body" data-simplebar style="overflow-x: hidden;">
+                    <ul class="nav nav-tabs" role="tablist" id="tab-menu">
+
+                        <li id="tabQuickMenu" runat="server" class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Kolay Menü">
+                            <a href="#MetricaQuickMenu" id="quickmenu-tab" class="nav-link active" data-menu="MetricaQuickMenu">
+                                <i class="ti ti-bolt menu-icon"></i>
+                            </a>
+                        </li>
+
+                        <li id="tabDashboard" runat="server" class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Gösterge Paneli">
+                            <a href="#MetricaDashboard" id="dashboard-tab" class="nav-link" data-menu="MetricaDashboard">
+                                <i class="ti ti-device-desktop menu-icon"></i>
+                            </a>
+                        </li>
+
+                        <li id="tabStudentCourse" runat="server" class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Eğitim Yönetimi">
+                            <a href="#MetricaStudentCourse" id="studentcourse-tab" class="nav-link" data-menu="MetricaStudentCourse">
+                                <i class="ti ti-school menu-icon"></i>
+                            </a>
+                        </li>
+
+                        <li id="tabInstructor" runat="server" class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Kurslar">
+                            <a href="#MetricaInstructor" id="instructor-tab" class="nav-link" data-menu="MetricaInstructor">
+                                <i class="ti ti-book menu-icon"></i>
+                            </a>
+                        </li>
+
+                        <li id="tabUsers" runat="server" class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Kullanıcı Yönetimi">
+                            <a href="#MetricaUsers" id="users-tab" class="nav-link" data-menu="MetricaUsers">
+                                <i class="ti ti-users menu-icon"></i>
+                            </a>
+                        </li>
+
+                        <li id="tabNotifications" runat="server" class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Bildirimler">
+                            <a href="#MetricaNotifications" id="notifications-tab" class="nav-link" data-menu="MetricaNotifications">
+                                <i class="ti ti-bell menu-icon"></i>
+                            </a>
+                        </li>
+
+                        <li id="tabPages" runat="server" class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="CMS" data-bs-trigger="hover">
+                            <a href="#MetricaPages" id="pages-tab" class="nav-link" data-menu="MetricaPages">
+                                <i class="ti ti-files menu-icon"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="main-menu-inner">
+                <div class="topbar-left">
+                    <a href="<%= ResolveUrl("~/dashboard/dashboard.aspx") %>" class="logo">
+                        <span class="logo-text">
+                            primeon<span style="font-weight:900;">X</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="menu-body navbar-vertical tab-content" data-simplebar>
+
+                    <div id="MetricaQuickMenu" runat="server" clientidmode="Static" class="main-icon-menu-pane tab-pane active show" role="tabpanel" aria-labelledby="quickmenu-tab">
+                        <div class="title-box">
+                            <h6 class="menu-title">Kolay Menü</h6>
+                        </div>
+
+                        <ul class="nav flex-column">
+                            <li id="menuQuickCourseSchedule" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/courses/course-schedule.aspx") %>">Yaklaşan Kurslar</a>
+                            </li>
+                            <li id="menuQuickDashboard" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/dashboard/dashboard.aspx") %>">Genel Durum</a>
+                            </li>
+                            <li id="menuQuickMembers" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/member/members.aspx") %>">Öğrencileri Listele</a>
+                            </li>
+                            <li id="menuQuickCourseList" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/courses/course-list.aspx") %>">Kursları Yönet</a>
+                            </li>
+                            <li id="menuQuickMemberExpiring" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/member/member-expring.aspx") %>">Üyelik Yenileme Takibi</a>
+                            </li>
+                            <li id="menuQuickMemberUnpaid" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/member/member-unpaid.aspx") %>">Ödeme Takibi</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="MetricaDashboard" runat="server" clientidmode="Static" class="main-icon-menu-pane tab-pane" role="tabpanel" aria-labelledby="dashboard-tab">
+                        <div class="title-box">
+                            <h6 class="menu-title">Gösterge Paneli</h6>
+                        </div>
+
+                        <ul class="nav flex-column">
+                            <li id="menuDashDashboard" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/dashboard/dashboard.aspx") %>">Genel Durum</a>
+                            </li>
+                            <li id="menuDashFinance" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/dashboard/dashboard-finance.aspx") %>">Finans Özet</a>
+                            </li>
+                            <li id="menuDashAttendanceSummary" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/dashboard/dashboard-attendance.aspx") %>">Devamsızlık Özeti</a>
+                            </li>
+                            <li id="menuDashAccountingReport" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/dashboard/accounting-report.aspx") %>">Finans Raporu</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="MetricaStudentCourse" runat="server" clientidmode="Static" class="main-icon-menu-pane tab-pane" role="tabpanel" aria-labelledby="studentcourse-tab">
+                        <div class="title-box">
+                            <h6 class="menu-title">Eğitim Yönetimi</h6>
+                        </div>
+
+                        <ul class="nav flex-column">
+                            <li id="menuEduMembers" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/member/members.aspx") %>">Öğrencileri Listele</a>
+                            </li>
+                            <li id="menuEduMemberAdd" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/member/member-add.aspx") %>">Yeni Öğrenci Ekle</a>
+                            </li>
+                            <li id="menuEduMemberAttendance" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/member/member-attendance.aspx") %>">Devamsızlık Yönetimi</a>
+                            </li>
+                            <li id="menuEduMemberExpiring" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/member/member-expring.aspx") %>">Üyelik Yenileme Takibi</a>
+                            </li>
+                            <li id="menuEduMemberUnpaid" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/member/member-unpaid.aspx") %>">Ödeme Takibi</a>
+                            </li>
+                            <li id="menuEduInstructors" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/instructors/instructors.aspx") %>">Eğitmenler</a>
+                            </li>
+                            <li id="menuEduInstructorAdd" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/instructors/instructor-add.aspx") %>">Yeni Eğitmen Ekle</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="MetricaInstructor" runat="server" clientidmode="Static" class="main-icon-menu-pane tab-pane" role="tabpanel" aria-labelledby="instructor-tab">
+                        <div class="title-box">
+                            <h6 class="menu-title">Kurslar</h6>
+                        </div>
+
+                        <ul class="nav flex-column">
+                            <li id="menuCourseSchedule" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/courses/course-schedule.aspx") %>">Yaklaşan Kurslar</a>
+                            </li>
+                            <li id="menuCourseList" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/courses/course-list.aspx") %>">Kursları Yönet</a>
+                            </li>
+                            <li id="menuCourseAdd" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/courses/course-add.aspx") %>">Yeni Kurs Ekle</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="MetricaUsers" runat="server" clientidmode="Static" class="main-icon-menu-pane tab-pane" role="tabpanel" aria-labelledby="users-tab">
+                        <div class="title-box">
+                            <h6 class="menu-title">Kullanıcı Yönetimi</h6>
+                        </div>
+
+                        <ul class="nav flex-column">
+                            <li id="menuUsersAdminUsers" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/admin/admin-users.aspx") %>">Kullanıcılar</a>
+                            </li>
+                            <li id="menuUsersAdminNewUser" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/admin/admin-new-user.aspx") %>">Yeni Kullanıcı Ekle</a>
+                            </li>
+                            <li id="menuUsersSystemLogs" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/admin/admin-system-logs.aspx") %>">Sistem Logları</a>
+                            </li>
+                            <li id="menuUsersRolePermissions" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/admin/admin-role-permissions.aspx") %>">Rol Yetkileri</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="MetricaNotifications" runat="server" clientidmode="Static" class="main-icon-menu-pane tab-pane" role="tabpanel" aria-labelledby="notifications-tab">
+                        <div class="title-box">
+                            <h6 class="menu-title">Bildirimler</h6>
+                        </div>
+
+                        <ul class="nav flex-column">
+                            <li id="menuNotificationsCenter" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/dashboard/notification-center.aspx") %>">Bildirim Merkezi</a>
+                            </li>
+                            <li id="menuNotificationsBroadcast" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="<%= ResolveUrl("~/admin/admin-notification-broadcast.aspx") %>">Admin Bildirim Yayını</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="MetricaPages" runat="server" clientidmode="Static" class="main-icon-menu-pane tab-pane" role="tabpanel" aria-labelledby="pages-tab">
+                        <div class="title-box">
+                            <h6 class="menu-title">CMS</h6>
+                        </div>
+
+                        <ul class="nav flex-column">
+                            <li id="menuCmsWebsite" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="#">Website Yönetimi</a>
+                            </li>
+                            <li id="menuCmsBlogs" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="#">Blogları Yönet</a>
+                            </li>
+                            <li id="menuCmsCreateBlog" runat="server" class="nav-item">
+                                <a class="nav-link menu-page-link" href="#">Blog Oluşturma</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="topbar">
+            <nav class="navbar-custom" id="navbar-custom">
+                <ul class="list-unstyled topbar-nav float-end mb-0">
+
+                    <li class="dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                            <img src="<%= ResolveUrl("~/assets/images/flags/us_flag.jpg") %>" alt="" class="thumb-xxs rounded-circle" />
+                        </a>
+<%--                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="#">English</a>
+                            <a class="dropdown-item" href="#">Spanish</a>
+                        </div>--%>
+                    </li>
+
+                    <li class="dropdown notification-list">
+                        <a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                            <i class="ti ti-mail"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end dropdown-lg pt-0">
+                            <h6 class="dropdown-item-text font-15 m-0 py-3 border-bottom d-flex justify-content-between align-items-center">
+                                Emails
+                            </h6>
+                        </div>
+                    </li>
+
+                    <li class="dropdown notification-list">
+                        <a class="nav-link dropdown-toggle arrow-none nav-icon position-relative" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                            <i class="ti ti-bell"></i>
+                            <asp:Panel ID="pnlNotificationBadge" runat="server" Visible="false">
+                                <span class="topbar-notification-badge">
+                                    <asp:Literal ID="litUnreadNotificationCount" runat="server"></asp:Literal>
+                                </span>
+                            </asp:Panel>
+                        </a>
+
+                        <div class="dropdown-menu dropdown-menu-end dropdown-lg pt-0">
+                            <h6 class="dropdown-item-text font-15 m-0 py-3 border-bottom d-flex justify-content-between align-items-center">
+                                <span>Notifications</span>
+                                <asp:Literal ID="litNotificationHeaderInfo" runat="server"></asp:Literal>
+                            </h6>
+
+                            <div class="dropdown-notification-scroll">
+                                <asp:Repeater ID="rptAdminNotifications" runat="server" OnItemCommand="rptAdminNotifications_ItemCommand">
+                                    <ItemTemplate>
+                                        <asp:LinkButton ID="lnkAdminNotification"
+                                            runat="server"
+                                            CssClass='<%# Convert.ToBoolean(Eval("IsRead")) ? "topbar-notification-item" : "topbar-notification-item unread" %>'
+                                            CommandName="openNotification"
+                                            CommandArgument='<%# Eval("AdminNotificationID") %>'>
+
+                                            <div class="topbar-notification-title">
+                                                <span class='topbar-notification-dot <%# Eval("SeverityClass") %>'></span>
+                                                <%# Eval("Title") %>
+                                            </div>
+
+                                            <div class="topbar-notification-text">
+                                                <%# Eval("MessageShort") %>
+                                            </div>
+
+                                            <div class="topbar-notification-meta">
+                                                <%# Eval("CreatedAtText") %>
+                                            </div>
+                                        </asp:LinkButton>
+
+                                        <asp:HiddenField ID="hfNotificationLinkUrl" runat="server" Value='<%# Eval("LinkUrlSafe") %>' />
+                                    </ItemTemplate>
+                                </asp:Repeater>
+
+                                <asp:Panel ID="pnlAdminNotificationsEmpty" runat="server" Visible="false" CssClass="text-center text-muted py-4 px-3">
+                                    Bildirim bulunamadı.
+                                </asp:Panel>
+                            </div>
+
+<%--                            <div class="border-top p-2 text-center">
+                                <a href="<%= ResolveUrl("~/admin/admin-notification-broadcast.aspx") %>" class="btn btn-sm btn-soft-primary">Bildirim Yönetimi</a>
+                            </div>--%>
+                        </div>
+                    </li>
+
+                    <li class="dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none nav-user px-2 d-flex align-items-center" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                            <div class="position-relative me-2" style="width: 40px; height: 40px; flex-shrink: 0;">
+                                <asp:Image ID="imgUserPhoto" runat="server" CssClass="rounded-circle w-100 h-100" Visible="false" />
+                                <span id="spnDefaultUserPhoto" runat="server"
+                                    class="thumb-xs justify-content-center d-flex align-items-center bg-soft-info rounded-circle w-100 h-100"
+                                    style="font-weight: bold; font-size: 14px;"></span>
+                            </div>
+
+                            <span class="ms-1" id="lblUserFullName" runat="server" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></span>
+                            <i class="ti ti-chevron-down ms-1"></i>
+                        </a>
+
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a id="aTopbarProfile" runat="server" class="dropdown-item">
+                                <i class="ti ti-user"></i> Profilim
+                            </a>
+
+                            <div class="dropdown-divider"></div>
+
+                            <a href="<%= ResolveUrl("~/auth/logout.aspx") %>" class="dropdown-item text-danger">
+                                <i class="ti ti-logout"></i> Çıkış Yap
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+
+                <ul class="list-unstyled topbar-nav mb-0">
+                    <li>
+                        <button class="nav-link button-menu-mobile nav-icon" id="togglemenu" type="button">
+                            <i class="ti ti-menu-2"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+
+    </form>
+
+    <script src="<%= ResolveUrl("~/assets/libs/bootstrap/js/bootstrap.bundle.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/assets/libs/simplebar/simplebar.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/assets/libs/feather-icons/feather.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/assets/libs/apexcharts/apexcharts.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/assets/js/pages/crm-index.init.js") %>"></script>
+    <script src="<%= ResolveUrl("~/assets/js/app.js") %>"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var tabLinks = document.querySelectorAll("#tab-menu .nav-link[data-menu]");
+            var panes = document.querySelectorAll(".main-icon-menu-pane");
+            var pageLinks = document.querySelectorAll(".menu-page-link");
+
+            function normalizeUrl(url) {
+                if (!url) return "";
+                url = url.toLowerCase();
+                url = url.split("?")[0];
+                if (url.endsWith("/")) {
+                    url = url.slice(0, -1);
+                }
+                return url;
+            }
+
+            function isVisibleElement(el) {
+                return !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+            }
+
+            function clearAllActiveStates() {
+                tabLinks.forEach(function (x) { x.classList.remove("active"); });
+                panes.forEach(function (x) {
+                    x.classList.remove("active");
+                    x.classList.remove("show");
+                });
+                pageLinks.forEach(function (x) { x.classList.remove("active"); });
+            }
+
+            function activateMenu(menuId) {
+                clearAllActiveStates();
+
+                var activeTab = document.querySelector('#tab-menu .nav-link[data-menu="' + menuId + '"]');
+                var activePane = document.getElementById(menuId);
+
+                if (activeTab) activeTab.classList.add("active");
+                if (activePane) {
+                    activePane.classList.add("active");
+                    activePane.classList.add("show");
+                }
+
+                var currentPath = normalizeUrl(window.location.pathname);
+
+                if (activePane) {
+                    var paneLinks = activePane.querySelectorAll(".menu-page-link");
+                    paneLinks.forEach(function (link) {
+                        var linkPath = normalizeUrl(new URL(link.href, window.location.origin).pathname);
+                        if (linkPath === currentPath) {
+                            link.classList.add("active");
+                        }
+                    });
+                }
+            }
+
+            tabLinks.forEach(function (tab) {
+                tab.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    var menuId = this.getAttribute("data-menu");
+                    localStorage.setItem("primeonx_active_menu", menuId);
+                    activateMenu(menuId);
+                });
+            });
+
+            pageLinks.forEach(function (link) {
+                link.addEventListener("click", function () {
+                    var pane = this.closest(".main-icon-menu-pane");
+                    if (pane && pane.id) {
+                        localStorage.setItem("primeonx_active_menu", pane.id);
+                    }
+                });
+            });
+
+            var currentPath = normalizeUrl(window.location.pathname);
+            var matchedMenu = null;
+
+            pageLinks.forEach(function (link) {
+                var linkPath = normalizeUrl(new URL(link.href, window.location.origin).pathname);
+                if (linkPath === currentPath && isVisibleElement(link)) {
+                    var pane = link.closest(".main-icon-menu-pane");
+                    if (pane && pane.id) {
+                        matchedMenu = pane.id;
+                    }
+                }
+            });
+
+            var savedMenu = localStorage.getItem("primeonx_active_menu");
+
+            if (matchedMenu) {
+                savedMenu = matchedMenu;
+                localStorage.setItem("primeonx_active_menu", savedMenu);
+            }
+
+            if (savedMenu) {
+                var savedTab = document.querySelector('#tab-menu .nav-link[data-menu="' + savedMenu + '"]');
+                if (!savedTab || !isVisibleElement(savedTab)) {
+                    savedMenu = null;
+                }
+            }
+
+            if (!savedMenu) {
+                if (document.getElementById("MetricaQuickMenu") && isVisibleElement(document.getElementById("MetricaQuickMenu"))) {
+                    savedMenu = "MetricaQuickMenu";
+                }
+            }
+
+            if (!savedMenu) {
+                var firstVisibleTab = Array.prototype.find.call(tabLinks, function (tab) {
+                    return isVisibleElement(tab);
+                });
+                savedMenu = firstVisibleTab ? firstVisibleTab.getAttribute("data-menu") : null;
+            }
+
+            if (savedMenu) {
+                activateMenu(savedMenu);
+            }
+        });
+    </script>
+</body>
+</html>

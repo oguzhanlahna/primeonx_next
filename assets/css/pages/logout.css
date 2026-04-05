@@ -1,0 +1,19 @@
+html, body.logout-page { height: 100%; }
+body.logout-page {
+    margin: 0;
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #38bdf8 100%);
+    font-family: Inter, Arial, sans-serif;
+}
+.logout-page .logout-shell {
+    min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.logout-page .logout-card {
+    width: 100%; max-width: 420px; background: rgba(255,255,255,.96); border-radius: 28px; box-shadow: 0 34px 72px rgba(0,0,0,.24);
+    padding: 36px 28px; text-align: center;
+}
+.logout-page .logout-spinner {
+    width: 58px; height: 58px; border-radius: 50%; border: 5px solid rgba(37,99,235,.18); border-top-color: #2563eb; margin: 0 auto 18px; animation: spin 1s linear infinite;
+}
+.logout-page h1 { font-size: 1.35rem; margin: 0 0 10px; color: #0f172a; font-weight: 800; }
+.logout-page p { margin: 0; color: #64748b; }
+@keyframes spin { to { transform: rotate(360deg);} }

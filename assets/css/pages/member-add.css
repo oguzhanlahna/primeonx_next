@@ -1,0 +1,45 @@
+
+.page-wrapper[class*="-page"] .page-title-box{margin-bottom:1.25rem}
+.page-wrapper[class*="-page"] .page-title{font-weight:800;letter-spacing:-.02em;color:#0f172a}
+.page-wrapper[class*="-page"] .breadcrumb{margin-bottom:0}
+.page-wrapper[class*="-page"] .breadcrumb-item a{color:#64748b;text-decoration:none}
+.page-wrapper[class*="-page"] .breadcrumb-item.active{color:#0f172a}
+.page-wrapper[class*="-page"] .page-card,
+.page-wrapper[class*="-page"] .card{border:none;border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.page-wrapper[class*="-page"] .card-header{background:linear-gradient(180deg,#fff,#fbfdff);border-bottom:1px solid #eef2f7;padding:1rem 1.25rem}
+.page-wrapper[class*="-page"] .card-title{margin-bottom:.2rem;font-weight:800;color:#0f172a}
+.page-wrapper[class*="-page"] .card-body{padding:1.25rem}
+.page-wrapper[class*="-page"] .form-label,
+.page-wrapper[class*="-page"] .col-form-label{font-weight:700;color:#334155}
+.page-wrapper[class*="-page"] .form-control,
+.page-wrapper[class*="-page"] .form-select{min-height:46px;border-radius:14px;border:1px solid #dbe4f0;background:#fff}
+.page-wrapper[class*="-page"] textarea.form-control{min-height:auto}
+.page-wrapper[class*="-page"] .form-control:focus,
+.page-wrapper[class*="-page"] .form-select:focus{border-color:#93c5fd;box-shadow:0 0 0 .2rem rgba(37,99,235,.12)}
+.page-wrapper[class*="-page"] .btn{border-radius:14px;font-weight:700;padding:.7rem 1rem}
+.page-wrapper[class*="-page"] .btn-sm{border-radius:12px;padding:.45rem .75rem}
+.page-wrapper[class*="-page"] .table{margin-bottom:0}
+.page-wrapper[class*="-page"] .table thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;border-bottom:1px solid #e2e8f0;background:#f8fafc;white-space:nowrap}
+.page-wrapper[class*="-page"] .table td{vertical-align:middle;border-color:#eef2f7}
+.page-wrapper[class*="-page"] .table-responsive{border-radius:18px;overflow:auto}
+.page-wrapper[class*="-page"] .pagination .page-link{border-radius:12px;border:none;color:#334155;margin:0 2px;min-width:38px;text-align:center}
+.page-wrapper[class*="-page"] .pagination .active .page-link{background:#2563eb;color:#fff}
+.page-wrapper[class*="-page"] .alert{border-radius:16px}
+.page-wrapper[class*="-page"] .badge{border-radius:999px;padding:.5em .75em}
+@media (max-width:767.98px){
+  .page-wrapper[class*="-page"] .float-end{float:none!important;margin-top:.5rem}
+  .page-wrapper[class*="-page"] .page-title-box{display:block}
+}
+
+.member-add-page .wizard-card{overflow:hidden}
+.member-add-page .card-header{padding:1.2rem 1.4rem}
+.member-add-page .nav-tabs{border:none;gap:.6rem;padding:.25rem;background:#f8fafc;border-radius:18px;display:inline-flex}
+.member-add-page .nav-tabs .nav-link{border:none;border-radius:14px;color:#334155;font-weight:800;padding:.8rem 1rem;background:transparent}
+.member-add-page .nav-tabs .nav-link.active{background:#fff;color:#2563eb;box-shadow:0 6px 16px rgba(15,23,42,.08)}
+.member-add-page .tab-content{margin-top:1rem}
+.member-add-page .tab-pane h5{font-size:1.05rem;font-weight:800;color:#0f172a;margin-bottom:1rem;padding:0 .2rem}
+.member-add-page .form-group{padding:1rem 1rem;border:1px solid #edf2f7;background:#fbfdff;border-radius:18px;height:100%}
+.member-add-page .text-danger{display:block;margin-top:.35rem;font-size:.85rem}
+.member-add-page #passStrength,.member-add-page #passMatch,#fileName{display:block;margin-top:.4rem;font-weight:600}
+.member-add-page .btn-success{background:#16a34a;border-color:#16a34a}
+@media (max-width:767.98px){.member-add-page .form-group .text-end{text-align:left!important;margin-bottom:.4rem}}

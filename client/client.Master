@@ -1,0 +1,135 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="client.master.cs" Inherits="primeonx_next.client.client" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <title>primeonX - Client</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="primeonX client panel" name="description" />
+    <meta content="" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <link rel="shortcut icon" href="../assets/images/favicon.ico">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="../assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="../assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        .logo-text {
+            font-size: 26px;
+            font-weight: 600;
+            color: #000;
+            letter-spacing: 0.5px;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body id="body">
+    <form runat="server">
+
+        <!-- Leftbar -->
+        <div class="leftbar-tab-menu">
+            <div class="main-icon-menu">
+                <a id="aLogoSide" runat="server" class="logo logo-metrica d-block text-center">
+                    <span>
+                        <img src="<%= ResolveUrl("~/assets/images/logo-sm.png") %>" alt="logo-small" class="logo-sm">
+                    </span>
+                </a>
+
+                <div class="main-icon-menu-body" data-simplebar style="overflow-x: hidden;">
+                    <ul class="nav nav-tabs" role="tablist" id="tab-menu">
+                        <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Client Profile">
+                            <a href="#MetricaClientProfileOnly" id="clientprofileonly-tab" class="nav-link active">
+                                <i class="ti ti-user menu-icon"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="main-menu-inner">
+                <div class="topbar-left">
+                    <a id="aLogoTop" runat="server" class="logo">
+                        <span class="logo-text">primeon<span style="font-weight:900;">X</span></span>
+                    </a>
+                </div>
+
+                <div class="menu-body navbar-vertical tab-content" data-simplebar>
+                    <div id="MetricaClientProfileOnly"
+                        class="main-icon-menu-pane tab-pane active show"
+                        role="tabpanel"
+                        aria-labelledby="clientprofileonly-tab">
+
+                        <div class="title-box">
+                            <h6 class="menu-title">CLIENT</h6>
+                        </div>
+
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" id="aProfilim" runat="server">Client Profile</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end Leftbar -->
+
+        <!-- Top Bar -->
+        <div class="topbar">
+            <nav class="navbar-custom" id="navbar-custom">
+
+                <ul class="list-unstyled topbar-nav float-end mb-0">
+                    <li class="dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none nav-user px-2 d-flex align-items-center"
+                            data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+
+                            <div class="position-relative me-2" style="width: 40px; height: 40px; flex-shrink: 0;">
+                                <asp:Image ID="imgUserPhoto" runat="server" CssClass="rounded-circle w-100 h-100" Visible="false" />
+                                <span id="spnDefaultUserPhoto" runat="server"
+                                    class="thumb-xs justify-content-center d-flex align-items-center bg-soft-info rounded-circle w-100 h-100"
+                                    style="font-weight:bold; font-size:14px;"></span>
+                            </div>
+
+                            <span class="ms-1" id="lblUserFullName" runat="server"
+                                style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></span>
+                            <i class="ti ti-chevron-down ms-1"></i>
+                        </a>
+
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a id="aTopbarProfile" runat="server" class="dropdown-item">
+                                <i class="ti ti-user"></i> Profilim
+                            </a>
+
+                            <div class="dropdown-divider"></div>
+
+                            <a href="<%= ResolveUrl("~/auth/logout.aspx") %>" class="dropdown-item text-danger">
+                                <i class="ti ti-logout"></i> Çıkış Yap
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+
+                <ul class="list-unstyled topbar-nav mb-0">
+                    <li>
+                        <button class="nav-link button-menu-mobile nav-icon" id="togglemenu" type="button">
+                            <i class="ti ti-menu-2"></i>
+                        </button>
+                    </li>
+                </ul>
+
+            </nav>
+        </div>
+
+        <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+    </form>
+
+    <script src="../assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/libs/simplebar/simplebar.min.js"></script>
+    <script src="../assets/libs/feather-icons/feather.min.js"></script>
+    <script src="../assets/libs/apexcharts/apexcharts.min.js"></script>
+    <script src="../assets/js/pages/crm-index.init.js"></script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

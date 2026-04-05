@@ -1,0 +1,157 @@
+.accounting-report-page {
+    --px-bg: linear-gradient(180deg, #f8fbff 0%, #f4f7fb 100%);
+    --px-card-radius: 20px;
+    --px-border: 1px solid #e9eef5;
+    --px-shadow: 0 16px 34px rgba(15, 23, 42, .06);
+    --px-muted: #64748b;
+    --px-title: #0f172a;
+    --px-accent: #2563eb;
+}
+
+.accounting-report-page.page-wrapper,
+.page-wrapper.accounting-report-page {
+    background: var(--px-bg);
+}
+
+.accounting-report-page .container-fluid {
+    padding-top: 10px;
+    padding-bottom: 22px;
+}
+
+.accounting-report-page .page-title-box {
+    margin-bottom: 22px;
+}
+
+.accounting-report-page .page-title-box .page-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--px-title);
+    letter-spacing: -.02em;
+}
+
+.accounting-report-page .breadcrumb {
+    background: transparent;
+    margin-bottom: 0;
+}
+
+.accounting-report-page .breadcrumb-item,
+.accounting-report-page .breadcrumb-item a {
+    color: var(--px-muted);
+    text-decoration: none;
+}
+
+.accounting-report-page .card {
+    border: var(--px-border);
+    border-radius: var(--px-card-radius);
+    box-shadow: var(--px-shadow);
+    overflow: hidden;
+}
+
+.accounting-report-page .card .card-header {
+    background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+    border-bottom: 1px solid #edf2f7;
+    padding: 1rem 1.25rem;
+}
+
+.accounting-report-page .card .card-body {
+    padding: 1.25rem;
+}
+
+.accounting-report-page .form-label,
+.accounting-report-page label {
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: .48rem;
+}
+
+.accounting-report-page .form-control,
+.accounting-report-page .form-select,
+.accounting-report-page select,
+.accounting-report-page textarea {
+    border-radius: 14px;
+    border: 1px solid #d9e2ec;
+    min-height: 46px;
+    box-shadow: none;
+}
+
+.accounting-report-page textarea.form-control {
+    min-height: 120px;
+}
+
+.accounting-report-page .form-control:focus,
+.accounting-report-page .form-select:focus,
+.accounting-report-page select:focus,
+.accounting-report-page textarea:focus {
+    border-color: rgba(37, 99, 235, .45);
+    box-shadow: 0 0 0 .22rem rgba(37, 99, 235, .10);
+}
+
+.accounting-report-page .btn {
+    border-radius: 14px;
+    font-weight: 700;
+    padding: .7rem 1rem;
+}
+
+.accounting-report-page .btn-primary {
+    box-shadow: 0 12px 22px rgba(37, 99, 235, .18);
+}
+
+.accounting-report-page .table {
+    margin-bottom: 0;
+}
+
+.accounting-report-page .table thead th {
+    color: #64748b;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border-bottom-width: 1px;
+    white-space: nowrap;
+}
+
+.accounting-report-page .table td {
+    vertical-align: middle;
+    border-color: #edf2f7;
+}
+
+.accounting-report-page .nav-tabs {
+    border-bottom: none;
+    gap: .5rem;
+}
+
+.accounting-report-page .nav-tabs .nav-link {
+    border: none;
+    border-radius: 14px;
+    background: #eef4ff;
+    color: #334155;
+    font-weight: 700;
+}
+
+.accounting-report-page .nav-tabs .nav-link.active {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, .18);
+}
+
+.accounting-report-page .badge,
+.accounting-report-page .badge-soft-primary,
+.accounting-report-page .badge-soft-success,
+.accounting-report-page .badge-soft-danger,
+.accounting-report-page .badge-soft-warning {
+    border-radius: 999px;
+    padding: .5rem .72rem;
+}
+
+.accounting-report-page .alert {
+    border-radius: 16px;
+    border: none;
+}
+
+@media (max-width: 991.98px) {
+    .accounting-report-page .page-title-box .float-end {
+        float: none !important;
+        margin-bottom: .75rem;
+    }
+}
+
+.accounting-report-page .card + .card{margin-top:1rem}

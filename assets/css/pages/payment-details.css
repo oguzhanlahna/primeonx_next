@@ -1,0 +1,157 @@
+.payment-details-page {
+    --px-bg: linear-gradient(180deg, #f8fbff 0%, #f4f7fb 100%);
+    --px-card-radius: 20px;
+    --px-border: 1px solid #e9eef5;
+    --px-shadow: 0 16px 34px rgba(15, 23, 42, .06);
+    --px-muted: #64748b;
+    --px-title: #0f172a;
+    --px-accent: #2563eb;
+}
+
+.payment-details-page.page-wrapper,
+.page-wrapper.payment-details-page {
+    background: var(--px-bg);
+}
+
+.payment-details-page .container-fluid {
+    padding-top: 10px;
+    padding-bottom: 22px;
+}
+
+.payment-details-page .page-title-box {
+    margin-bottom: 22px;
+}
+
+.payment-details-page .page-title-box .page-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--px-title);
+    letter-spacing: -.02em;
+}
+
+.payment-details-page .breadcrumb {
+    background: transparent;
+    margin-bottom: 0;
+}
+
+.payment-details-page .breadcrumb-item,
+.payment-details-page .breadcrumb-item a {
+    color: var(--px-muted);
+    text-decoration: none;
+}
+
+.payment-details-page .card {
+    border: var(--px-border);
+    border-radius: var(--px-card-radius);
+    box-shadow: var(--px-shadow);
+    overflow: hidden;
+}
+
+.payment-details-page .card .card-header {
+    background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+    border-bottom: 1px solid #edf2f7;
+    padding: 1rem 1.25rem;
+}
+
+.payment-details-page .card .card-body {
+    padding: 1.25rem;
+}
+
+.payment-details-page .form-label,
+.payment-details-page label {
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: .48rem;
+}
+
+.payment-details-page .form-control,
+.payment-details-page .form-select,
+.payment-details-page select,
+.payment-details-page textarea {
+    border-radius: 14px;
+    border: 1px solid #d9e2ec;
+    min-height: 46px;
+    box-shadow: none;
+}
+
+.payment-details-page textarea.form-control {
+    min-height: 120px;
+}
+
+.payment-details-page .form-control:focus,
+.payment-details-page .form-select:focus,
+.payment-details-page select:focus,
+.payment-details-page textarea:focus {
+    border-color: rgba(37, 99, 235, .45);
+    box-shadow: 0 0 0 .22rem rgba(37, 99, 235, .10);
+}
+
+.payment-details-page .btn {
+    border-radius: 14px;
+    font-weight: 700;
+    padding: .7rem 1rem;
+}
+
+.payment-details-page .btn-primary {
+    box-shadow: 0 12px 22px rgba(37, 99, 235, .18);
+}
+
+.payment-details-page .table {
+    margin-bottom: 0;
+}
+
+.payment-details-page .table thead th {
+    color: #64748b;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border-bottom-width: 1px;
+    white-space: nowrap;
+}
+
+.payment-details-page .table td {
+    vertical-align: middle;
+    border-color: #edf2f7;
+}
+
+.payment-details-page .nav-tabs {
+    border-bottom: none;
+    gap: .5rem;
+}
+
+.payment-details-page .nav-tabs .nav-link {
+    border: none;
+    border-radius: 14px;
+    background: #eef4ff;
+    color: #334155;
+    font-weight: 700;
+}
+
+.payment-details-page .nav-tabs .nav-link.active {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, .18);
+}
+
+.payment-details-page .badge,
+.payment-details-page .badge-soft-primary,
+.payment-details-page .badge-soft-success,
+.payment-details-page .badge-soft-danger,
+.payment-details-page .badge-soft-warning {
+    border-radius: 999px;
+    padding: .5rem .72rem;
+}
+
+.payment-details-page .alert {
+    border-radius: 16px;
+    border: none;
+}
+
+@media (max-width: 991.98px) {
+    .payment-details-page .page-title-box .float-end {
+        float: none !important;
+        margin-bottom: .75rem;
+    }
+}
+
+.payment-details-page .timeline,.payment-details-page .history-card{border-radius:20px}

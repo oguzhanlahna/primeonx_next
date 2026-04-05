@@ -1,0 +1,27 @@
+.members-ui .page-title-box{margin-bottom:18px}
+    .members-ui .search-card,.members-ui .list-card{border:none;border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+    .members-ui .stat-card{border:none;border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.05);height:100%}
+    .members-ui .stat-value{font-size:1.45rem;font-weight:700;color:#1e293b}
+    .members-ui .stat-label{font-size:.78rem;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
+    .members-ui .avatar-box{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex:0 0 48px}
+    .members-ui .member-main{display:flex;align-items:center;gap:12px;min-width:220px}
+    .members-ui .member-name{font-weight:700;color:#0f172a;line-height:1.2}
+    .members-ui .member-sub{font-size:.82rem;color:#64748b;margin-top:3px}
+    .members-ui .table-responsive{overflow-x:auto}
+    .members-ui .table thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+    .members-ui .table td{vertical-align:middle;border-color:#eef2f7}
+    .members-ui .pill{display:inline-flex;align-items:center;justify-content:center;padding:.42rem .72rem;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
+    .members-ui .pill-active{background:#dcfce7;color:#166534}
+    .members-ui .pill-suspended{background:#fef3c7;color:#92400e}
+    .members-ui .pill-completed{background:#dbeafe;color:#1d4ed8}
+    .members-ui .pill-passive{background:#fee2e2;color:#b91c1c}
+    .members-ui .pill-light{background:#e2e8f0;color:#475569}
+    .members-ui .pill-debt{background:#fee2e2;color:#b91c1c}
+    .members-ui .pill-clear{background:#dcfce7;color:#166534}
+    .members-ui .view-btn{width:42px;height:42px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;text-decoration:none}
+    .members-ui .view-btn:hover{background:#2563eb;color:#fff}
+    .members-ui .empty-box{padding:44px 20px;text-align:center;color:#64748b}
+    .members-ui .empty-box i{font-size:36px;display:block;margin-bottom:12px}
+    @media (max-width: 991.98px){
+        .members-ui .member-main{min-width:180px}
+    }
